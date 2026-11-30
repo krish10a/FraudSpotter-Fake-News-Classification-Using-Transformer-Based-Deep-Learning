@@ -253,12 +253,12 @@ def main():
             max_length=seq_len,
         )
 
-    train_ds = Dataset.from_pandas(
-        train_df[["title", "body", "label"]], preserve_index=False
-    ).map(tokenize_paired, batched=True)
-    val_ds = Dataset.from_pandas(
-        val_df[["title", "body", "label"]], preserve_index=False
-    ).map(tokenize_paired, batched=True)
+    train_ds = Dataset.from_pandas(train_df[["title", "body", "label"]], preserve_index=False).map(
+        tokenize_paired, batched=True
+    )
+    val_ds = Dataset.from_pandas(val_df[["title", "body", "label"]], preserve_index=False).map(
+        tokenize_paired, batched=True
+    )
 
     data_collator = DataCollatorWithPadding(tokenizer=tokenizer, pad_to_multiple_of=8)
 

@@ -1,0 +1,57 @@
+:root {
+  /* Application Environment — Ink & Graphite */
+  --color-carbon-ink: #171A17;
+  --color-on-carbon-ink: #EEEFE7;
+  --color-deep-charcoal: #101310;
+  --color-on-deep-charcoal: #EEEFE7;
+  --color-graphite-surface: #202520;
+  --color-on-graphite-surface: #EEEFE7;
+  --color-elevated-graphite: #282F28;
+  --color-on-elevated-graphite: #EEEFE7;
+  --color-border-subtle: #353D35;
+  --color-warm-white: #EEEFE7;
+  --color-dust-grey: #A5ADA2;
+  --color-muted-grey: #778176;
+
+  /* Signal Accents */
+  --color-signal-citron: #C5D96D;
+  --color-on-signal-citron: #171A17;
+  --color-muted-olive: #78884C;
+
+  /* Editorial Paper Surface */
+  --color-paper: #EDEAE0;
+  --color-on-paper: #24271F;
+  --color-paper-white: #F5F3EB;
+  --color-on-paper-white: #24271F;
+  --color-paper-text: #24271F;
+  --color-paper-secondary: #65695F;
+  --color-paper-border: #D9D6CA;
+
+  /* Classification Semantics */
+  --color-likely-real: #75B58E;
+  --color-likely-real-bg: #1B2920;
+  --color-likely-fake: #E07D72;
+  --color-likely-fake-bg: #2B1C1B;
+  --color-needs-review: #D6B16B;
+  --color-needs-review-bg: #292418;
+
+  /* Token Attribution Tints (Dark Graphite Surface) */
+  --color-attr-fake-tint: rgba(224, 125, 114, 0.24);
+  --color-attr-fake-ink: #FFD6D1;
+  --color-attr-real-tint: rgba(117, 181, 142, 0.24);
+  --color-attr-real-ink: #CBEFE0;
+
+  /* Typography Hierarchy — Stitch Hero + Editorial */
+  --text-hero-display: 72px;
+  --text-section-heading: 42px;
+  --text-hero-sub: 20px;
+
+  /* Layout & Spacing */
+  --spacing-rail-width: 72px;
+  --spacing-header-height: 52px;
+  --spacing-page-margin: 36px;
+
+  /* Motion */
+  --ease-state-change: cubic-bezier(0.2, 0, 0, 1);
+  --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+}

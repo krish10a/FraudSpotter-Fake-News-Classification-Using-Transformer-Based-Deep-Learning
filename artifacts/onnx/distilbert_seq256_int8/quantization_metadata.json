@@ -1,0 +1,27 @@
+{
+  "quantization_timestamp": "2026-11-30T21:22:18Z",
+  "input_fp32_path": "artifacts\\onnx\\distilbert_seq256_fp32\\model.onnx",
+  "output_int8_path": "artifacts\\onnx\\distilbert_seq256_int8\\model_int8.onnx",
+  "fp32_size_mb": 255.55,
+  "int8_size_mb": 64.27,
+  "size_reduction_pct": 74.85,
+  "compression_ratio": 3.98,
+  "quantization_type": "dynamic_int8",
+  "weight_type": "QInt8",
+  "parity_metrics": {
+    "agreement_pct": 99.7,
+    "prediction_flips": 3,
+    "max_logit_error": 2.9732,
+    "mean_logit_error": 0.1681,
+    "max_prob_error": 0.5894,
+    "mean_prob_error": 0.0032,
+    "onnx_int8_macro_f1": 0.989,
+    "onnx_int8_accuracy": 0.989,
+    "onnx_int8_roc_auc": 0.9995,
+    "onnx_int8_brier": 0.0091,
+    "onnx_int8_ece": 0.0089,
+    "macro_f1_degradation": 0.001,
+    "gate_agreement_99_5": true,
+    "gate_f1_delta_0_2pct": true
+  }
+}

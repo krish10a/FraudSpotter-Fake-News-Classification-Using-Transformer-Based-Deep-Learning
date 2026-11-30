@@ -1,3 +1,6 @@
+# ruff: noqa: I001
+# Pre-import torch to safely initialize OpenMP runtime on Windows before onnxruntime loads
+import torch  # noqa: F401
 import json
 from pathlib import Path
 

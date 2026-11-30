@@ -10,7 +10,7 @@ help:
 	@echo "  make lint           - Run linter (ruff)"
 	@echo "  make format         - Format code using ruff"
 	@echo "  make run-api        - Start FastAPI backend locally"
-	@echo "  make run-ui         - Start Streamlit frontend locally"
+	@echo "  make run-ui         - Start React/Vite frontend locally"
 	@echo "  make clean          - Clean temporary caches and build artifacts"
 
 install-local:
@@ -20,10 +20,10 @@ install-colab:
 	pip install -r requirements-colab.txt
 
 test:
-	pytest tests/ -v
+	pytest tests/ backend/tests/ -v
 
 test-cov:
-	pytest tests/ -v --cov=src/fraudspotter --cov-report=term-missing
+	pytest tests/ backend/tests/ -v --cov=src/fraudspotter --cov-report=term-missing
 
 lint:
 	ruff check .
@@ -32,10 +32,10 @@ format:
 	ruff format .
 
 run-api:
-	uvicorn src.fraudspotter.api.app:app --host 0.0.0.0 --port 8000 --reload
+	uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
 
 run-ui:
-	streamlit run src/fraudspotter/web/app.py --server.port 8501
+	cd frontend && npm run dev
 
 clean:
 	find . -type d -name "__pycache__" -exec rm -rf {} +

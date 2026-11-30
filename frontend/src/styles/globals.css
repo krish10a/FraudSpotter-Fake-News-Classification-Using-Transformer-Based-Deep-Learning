@@ -1,0 +1,150 @@
+@import "../lib/scrollcraft/scrollcraft.css" layer(base);
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme {
+  --color-carbon-ink: #171A17;
+  --color-on-carbon-ink: #EEEFE7;
+  --color-deep-charcoal: #101310;
+  --color-on-deep-charcoal: #EEEFE7;
+  --color-graphite-surface: #202520;
+  --color-on-graphite-surface: #EEEFE7;
+  --color-elevated-graphite: #282F28;
+  --color-on-elevated-graphite: #EEEFE7;
+  --color-border-subtle: #353D35;
+  --color-warm-white: #EEEFE7;
+  --color-dust-grey: #A5ADA2;
+  --color-muted-grey: #778176;
+  --color-signal-citron: #C5D96D;
+  --color-on-signal-citron: #171A17;
+  --color-muted-olive: #78884C;
+
+  --color-paper: #EDEAE0;
+  --color-on-paper: #24271F;
+  --color-paper-white: #F5F3EB;
+  --color-on-paper-white: #24271F;
+  --color-paper-text: #24271F;
+  --color-paper-secondary: #65695F;
+  --color-paper-border: #D9D6CA;
+
+  --color-likely-real: #75B58E;
+  --color-likely-real-bg: #1B2920;
+  --color-likely-fake: #E07D72;
+  --color-likely-fake-bg: #2B1C1B;
+  --color-needs-review: #D6B16B;
+  --color-needs-review-bg: #292418;
+
+  --color-attr-fake-tint: rgba(224, 125, 114, 0.24);
+  --color-attr-fake-ink: #FFD6D1;
+  --color-attr-real-tint: rgba(117, 181, 142, 0.24);
+  --color-attr-real-ink: #CBEFE0;
+
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-headline: "Instrument Serif", Georgia, serif;
+  --font-hero: "Geist", system-ui, sans-serif;
+  --font-title: "Geist", system-ui, sans-serif;
+  --font-body: "Geist", system-ui, sans-serif;
+  --font-label: "Geist", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-page-margin: 36px;
+  --spacing-rail-width: 72px;
+  --spacing-header-height: 52px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    background-color: var(--color-carbon-ink);
+    color: var(--color-on-carbon-ink);
+    font-family: var(--font-body);
+    overflow-x: clip;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #101310;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #353D35;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #778176;
+  }
+}
+
+/* Override ScrollCraft CSS tokens to match After Hours palette */
+:root {
+  --sc-canvas: #171A17;
+  --sc-surface: #202520;
+  --sc-ink: #EEEFE7;
+  --sc-ink-soft: #A5ADA2;
+  --sc-accent: #C5D96D;
+  --sc-accent-ink: #171A17;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle, soft, diffused black text shadow for hero foreground legibility */
+.hero-text-legible {
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.36);
+}
+
+/* Architectural 1px precision hairline edge-trace + subtle radial glow driven by ScrollCraft --sc-mx / --sc-my */
+[data-sc-spotlight] {
+  position: relative;
+}
+[data-sc-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: linear-gradient(
+    135deg,
+    rgba(197, 217, 109, 0.72) 0%,
+    transparent 35%,
+    transparent 65%,
+    rgba(197, 217, 109, 0.48) 100%
+  );
+  background-position: calc(var(--sc-mx, 0.5) * 100%) calc(var(--sc-my, 0.5) * 100%);
+  background-size: 200% 200%;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+[data-sc-spotlight]:hover::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

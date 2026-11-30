@@ -18,6 +18,8 @@ data/processed/*
 !data/processed/.gitkeep
 data/external/*
 !data/external/.gitkeep
+data/robustness_experiments/*
+!data/robustness_experiments/.gitkeep
 *.csv
 *.tsv
 *.parquet
@@ -66,4 +68,17 @@ Thumbs.db
 # Secrets & Environment variables
 .env
 .env.local
+
+# Node / Frontend builds & dependencies
+node_modules/
+frontend/dist/
+scrollcraft/builds/*/node_modules/
+
+# Local raw checkpoints, design references & test artifacts
+fraud checkpoint/
+fraudspotter ppt stitch/
+.streamlit/
+.ruff_cache/
+*.egg-info/
+test_model.onnx
 

@@ -1,0 +1,26 @@
+{
+  "model_name": "distilbert/distilbert-base-uncased",
+  "sequence_length": 256,
+  "positive_class": 1,
+  "positive_class_name": "FAKE",
+  "negative_class": 0,
+  "negative_class_name": "REAL",
+  "id2label": {
+    "0": "REAL",
+    "1": "FAKE"
+  },
+  "label2id": {
+    "REAL": 0,
+    "FAKE": 1
+  },
+  "temperature": 1.2715,
+  "decision_threshold": 0.50,
+  "review_margin": 0.05,
+  "calibration_method": "temperature_scaling",
+  "backend": "onnxruntime",
+  "precision": "int8",
+  "model_path": null,
+  "onnx_fp32_path": "artifacts/onnx/distilbert_seq256_fp32/model.onnx",
+  "onnx_int8_path": "artifacts/onnx/distilbert_seq256_int8/model_int8.onnx",
+  "tokenizer_name": "distilbert-base-uncased"
+}
