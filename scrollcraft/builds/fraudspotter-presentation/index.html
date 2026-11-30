@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FraudSpotter — Capstone Defense Presentation</title>
+  <meta name="description"
+    content="FraudSpotter: An explainable transformer-based fake-news classification system using DistilBERT-256, Platt temperature scaling, and ONNX INT8 quantization.">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23171A17'/><path d='M9 16l5 5 9-9' stroke='%23C5D96D' stroke-width='3' fill='none'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Lightweight GPU-composited After Hours WebGL2 / 2D ambient shader -->
+  <canvas id="ambientShader" class="ambient-shader" aria-hidden="true"></canvas>
+
+  <!-- Minimal top progress bar -->
+  <div class="deck-progress" aria-hidden="true">
+    <div class="deck-progress__bar" id="progressBar"></div>
+  </div>
+
+  <!-- Minimal presentation header -->
+  <header class="deck-header">
+    <div class="deck-brand">
+      <span class="deck-brand__dot" aria-hidden="true"></span>
+      <span>FRAUDSPOTTER</span>
+    </div>
+    <div class="deck-counter" id="slideCounter" aria-live="polite">01 / 08</div>
+    <button type="button" class="deck-util-btn" id="btnFullscreen" title="Toggle fullscreen (F)" aria-label="Toggle fullscreen">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+      </svg>
+      <span>Fullscreen</span>
+    </button>
+  </header>
+
+  <!-- 16:9 Presentation Stage -->
+  <main class="deck-stage" id="deckStage">
+
+    <!-- =====================================================================
+         SLIDE 01 — INTRODUCTION
+         ===================================================================== -->
+    <section class="slide is-active" data-slide="0" aria-label="Slide 1: Introduction">
+      <div class="slide-inner slide-01">
+        <div class="slide-01__copy">
+          <p class="eyebrow" data-anim>B.Tech CSE Capstone Defense &middot; 2026–2027 &middot; Krish Pandya</p>
+          <h1 class="hero-display" data-anim>FraudSpotter</h1>
+          <p class="hero-sub" data-anim>An Explainable Transformer-Based Fake-News Classification System.</p>
+          <p class="lead" data-anim>
+            Classifies news articles into linguistic risk tiers using fine-tuned DistilBERT-256, pairs predictions with token-level explanations, and runs efficiently on commodity CPUs via ONNX INT8.
+          </p>
+
+          <div class="pillars-grid" data-anim aria-label="Core engineering approach">
+            <div class="pillar-chip"><strong>Contextual NLP</strong><span>Headline + body via DistilBERT-256</span></div>
+            <div class="pillar-chip"><strong>Explainability</strong><span>Integrated Gradients &amp; LIME</span></div>
+            <div class="pillar-chip"><strong>Calibration</strong><span>Platt scaling &amp; review routing</span></div>
+            <div class="pillar-chip"><strong>CPU Edge</strong><span>ONNX INT8 dynamic quantization</span></div>
+          </div>
+        </div>
+
+        <div class="slide-01__right">
+          <div class="flow-strip" data-anim aria-label="System input to output flow">
+            <div class="flow-node">
+              <span class="flow-node__kicker">Input</span>
+              <strong>Headline + Article</strong>
+            </div>
+            <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+            <div class="flow-node flow-node--accent">
+              <span class="flow-node__kicker">Transformer</span>
+              <strong>DistilBERT-256</strong>
+            </div>
+            <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+            <div class="flow-node">
+              <span class="flow-node__kicker">Output</span>
+              <strong>Risk Tier + Explanation</strong>
+            </div>
+          </div>
+
+          <div class="kpi-trio kpi-trio--4" data-anim aria-label="Key validation and efficiency proof points">
+            <div class="kpi-card">
+              <span class="kpi-card__val">99.25%</span>
+              <span class="kpi-card__lbl">Val Accuracy (n=6,373)</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-card__val">0.9924</span>
+              <span class="kpi-card__lbl">Val Macro-F1</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-card__val">52.65 ms</span>
+              <span class="kpi-card__lbl">Measured INT8 Mean CPU</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-card__val">&minus;74.9%</span>
+              <span class="kpi-card__lbl">INT8 Size vs. FP32</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 02 — THE PROBLEM AND OUR SOLUTION
+         ===================================================================== -->
+    <section class="slide" data-slide="1" aria-label="Slide 2: The Problem and Our Solution">
+      <div class="slide-inner">
+        <div class="slide-head" data-anim>
+          <p class="eyebrow">02 &middot; Problem &amp; Solution</p>
+          <h2 class="slide-title">Beyond a black-box prediction.</h2>
+          <p class="slide-subtitle">
+            Conventional automated news classifiers provide a label without explaining its textual signals, while large transformers are expensive to run in resource-constrained environments.
+          </p>
+        </div>
+
+        <div class="three-col" data-anim>
+          <article class="surface-card">
+            <span class="card-num">01</span>
+            <h3>Contextual Classification</h3>
+            <p>Use the headline and article body together to predict REAL/FAKE likelihood through a fine-tuned transformer.</p>
+          </article>
+          <article class="surface-card">
+            <span class="card-num">02</span>
+            <h3>Explainable Output</h3>
+            <p>Use Integrated Gradients and LIME to inspect which textual features influenced each prediction.</p>
+          </article>
+          <article class="surface-card">
+            <span class="card-num">03</span>
+            <h3>Practical Inference</h3>
+            <p>Combine ONNX INT8 optimization, calibrated probabilities, and explicit human-review routing.</p>
+          </article>
+        </div>
+
+        <div class="io-boundary-row" data-anim>
+          <div class="io-strip">
+            <div class="io-box">
+              <span class="io-label">Input</span>
+              <strong>Headline + Article Body</strong>
+            </div>
+            <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+            <div class="io-box io-box--accent">
+              <span class="io-label">Classifier</span>
+              <strong>DistilBERT-256</strong>
+            </div>
+            <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+            <div class="io-box">
+              <span class="io-label">Output</span>
+              <strong>REAL/FAKE Probability &middot; Category &middot; Optional Explanation</strong>
+            </div>
+          </div>
+
+          <p class="boundary-note">
+            <strong>Scope Boundary:</strong> FraudSpotter identifies linguistic patterns learned from labeled data. It does not independently verify news claims or consult live sources.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 03 — DATASET AND EVALUATION INTEGRITY
+         ===================================================================== -->
+    <section class="slide" data-slide="2" aria-label="Slide 3: Dataset and Evaluation Integrity">
+      <div class="slide-inner">
+        <div class="slide-head" data-anim>
+          <p class="eyebrow">03 &middot; Data &amp; Governance</p>
+          <h2 class="slide-title">Reliable evaluation starts with reliable data.</h2>
+          <p class="slide-subtitle">
+            Near-duplicate-aware grouping and stratified partitioning were used to reduce the risk of similar articles crossing dataset splits.
+          </p>
+        </div>
+
+        <div class="data-grid" data-anim>
+          <div class="data-funnel">
+            <div class="funnel-step">
+              <span class="funnel-step__num">72,134</span>
+              <span class="funnel-step__lbl">Original WELFake Records</span>
+            </div>
+            <div class="funnel-arrow">&minus; 8,466 exact duplicates &rarr;</div>
+            <div class="funnel-step funnel-step--clean">
+              <span class="funnel-step__num">63,668</span>
+              <span class="funnel-step__lbl">Cleaned Dataset</span>
+            </div>
+          </div>
+
+          <div class="partition-bar-wrap">
+            <div class="partition-bar" role="img" aria-label="Dataset split: 50,937 Train, 6,373 Validation, 6,358 Test">
+              <div class="part-seg part-seg--train" style="width: 80%;">
+                <span>Train &middot; 50,937</span>
+              </div>
+              <div class="part-seg part-seg--val" style="width: 10%;">
+                <span>Val &middot; 6,373</span>
+              </div>
+              <div class="part-seg part-seg--test" style="width: 10%;">
+                <span>Test &middot; 6,358</span>
+              </div>
+            </div>
+            <p class="caption-text">
+              Keeping near-duplicate groups together reduces optimistic evaluation caused by overlapping or highly similar articles.
+            </p>
+          </div>
+        </div>
+
+        <div class="governance-note" data-anim>
+          <span class="gov-tag">Evaluation Governance</span>
+          <p>
+            <strong>The independent test partition (6,358 records) has not been evaluated</strong> and remains sealed. All primary performance numbers in this presentation are validation results from <strong>6,373 records</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 04 — MODEL DEVELOPMENT AND SELECTION
+         ===================================================================== -->
+    <section class="slide" data-slide="3" aria-label="Slide 4: Model Development and Selection">
+      <div class="slide-inner">
+        <div class="slide-head" data-anim>
+          <p class="eyebrow">04 &middot; Model Selection</p>
+          <h2 class="slide-title">Why DistilBERT-256?</h2>
+          <p class="slide-subtitle">
+            We compared conventional text classifiers with a compact six-layer transformer and evaluated how input length affects validation Macro-F1 and compute cost.
+          </p>
+        </div>
+
+        <div class="two-col-balanced" data-anim>
+          <div class="pipeline-col">
+            <div class="surface-card">
+              <h3>Classification Pipeline</h3>
+              <ul class="clean-list">
+                <li>Headline and article body are tokenized together into WordPiece tokens.</li>
+                <li>Fine-tuned DistilBERT (6 layers) predicts REAL or FAKE probability.</li>
+                <li>Sequence lengths compared: <strong>128</strong> (0.9908), <strong>256</strong> (0.9924), <strong>384</strong> (0.9932).</li>
+              </ul>
+            </div>
+
+            <div class="surface-card surface-card--accent">
+              <h3>Why 256 Tokens?</h3>
+              <p>
+                Extending to 384 tokens improved Macro-F1 by only <strong>0.0008</strong> without a statistically significant paired gain, so <strong>256</strong> was selected as the practical performance-efficiency balance.
+              </p>
+            </div>
+          </div>
+
+          <div class="chart-card figure-card">
+            <div class="chart-card__head">
+              <span>Sequence Length Trade-Off (256 vs. 384)</span>
+              <span class="mono-badge">Validation Split</span>
+            </div>
+            <div class="figure-frame">
+              <img src="assets/distilbert_256_vs_384_comparison.png"
+                   alt="DistilBERT Model Selection: 256 vs 384 tokens validation Macro-F1 (0.9924 vs 0.9932) and latency overhead"
+                   loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 05 — MODEL RESULTS
+         ===================================================================== -->
+    <section class="slide" data-slide="4" aria-label="Slide 5: Model Results">
+      <div class="slide-inner">
+        <div class="slide-head" data-anim>
+          <p class="eyebrow">05 &middot; Validation Results</p>
+          <h2 class="slide-title">Strong performance against established baselines.</h2>
+          <p class="slide-subtitle">
+            DistilBERT-256 achieved 0.9924 Macro-F1 on the frozen validation partition (n = 6,373), outperforming Multinomial NB (0.8926), Logistic Regression W+C (0.9847), and Linear SVM W+C (0.9881).
+          </p>
+        </div>
+
+        <div class="two-col-balanced" data-anim>
+          <div class="chart-card figure-card">
+            <div class="chart-card__head">
+              <span>Model Benchmark Comparison</span>
+              <span class="mono-badge">Frozen Val Set</span>
+            </div>
+            <div class="figure-frame">
+              <img src="assets/final_model_comparison.png"
+                   alt="Comprehensive validation Macro-F1 comparison across classical baselines and DistilBERT variants"
+                   loading="lazy">
+            </div>
+          </div>
+
+          <div class="results-summary">
+            <div class="mini-kpi-grid">
+              <div class="mini-kpi">
+                <span class="mini-kpi__val">99.25%</span>
+                <span class="mini-kpi__lbl">Val Accuracy</span>
+              </div>
+              <div class="mini-kpi">
+                <span class="mini-kpi__val">0.9924</span>
+                <span class="mini-kpi__lbl">Val Macro-F1</span>
+              </div>
+              <div class="mini-kpi">
+                <span class="mini-kpi__val">0.9995</span>
+                <span class="mini-kpi__lbl">Val ROC-AUC</span>
+              </div>
+              <div class="mini-kpi">
+                <span class="mini-kpi__val">48 / 6,373</span>
+                <span class="mini-kpi__lbl">Validation Errors</span>
+              </div>
+            </div>
+            <p class="caption-text">
+              <strong>Why Macro-F1?</strong> It weights REAL and FAKE F1-scores equally so class imbalance cannot mask errors. All metrics above are validation results, not test results.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 06 — EXPLAINABILITY AND CALIBRATION
+         ===================================================================== -->
+    <section class="slide" data-slide="5" aria-label="Slide 6: Explainability and Calibration">
+      <div class="slide-inner">
+        <div class="slide-head" data-anim>
+          <p class="eyebrow">06 &middot; Explainability &amp; Calibration</p>
+          <h2 class="slide-title">A prediction should be understandable.</h2>
+        </div>
+
+        <div class="two-col-balanced" data-anim>
+          <!-- A. Explainable AI -->
+          <div class="surface-card">
+            <div class="section-tag">A &middot; Explainable AI</div>
+            <div class="xai-methods">
+              <div>
+                <strong>Integrated Gradients</strong>
+                <p>Measures token contribution using gradients through the transformer.</p>
+              </div>
+              <div>
+                <strong>LIME</strong>
+                <p>Perturbs input text locally to build an interpretable surrogate approximation.</p>
+              </div>
+            </div>
+
+            <div class="token-sample" aria-label="Example token attribution">
+              <span class="tok tok-fake">SHOCKING</span>
+              <span class="tok tok-fake">BOMBSHELL:</span>
+              <span class="tok">Secret</span>
+              <span class="tok tok-fake">Leaks</span>
+              <span class="tok">vs.</span>
+              <span class="tok tok-real">Reuters:</span>
+              <span class="tok tok-real">Federal</span>
+              <span class="tok tok-real">Reserve</span>
+              <span class="tok">Signals</span>
+            </div>
+            <div class="token-legend">
+              <span><i class="swatch swatch--fake"></i> Towards FAKE</span>
+              <span><i class="swatch swatch--real"></i> Towards REAL</span>
+            </div>
+            <p class="caption-text">
+              Integrated Gradients and LIME explain the model's response to text; they do not establish factual correctness or causality.
+            </p>
+          </div>
+
+          <!-- B. Probability Calibration -->
+          <div class="surface-card">
+            <div class="section-tag">B &middot; Probability Calibration</div>
+            <p class="cal-lead">
+              Temperature scaling adjusts probability confidence without retraining weights, reducing full-validation PyTorch FP32 Expected Calibration Error by <strong>20%</strong>.
+            </p>
+            <div class="cal-metrics">
+              <div class="cal-stat">
+                <span class="cal-stat__lbl">ECE (FP32 Val)</span>
+                <span class="cal-stat__val">0.0060 &rarr; <strong>0.0048</strong></span>
+              </div>
+              <div class="cal-stat">
+                <span class="cal-stat__lbl">Temperature</span>
+                <span class="cal-stat__val">T = 1.2715</span>
+              </div>
+              <div class="cal-stat">
+                <span class="cal-stat__lbl">Brier Score</span>
+                <span class="cal-stat__val">0.0063</span>
+              </div>
+            </div>
+            <p class="caption-text">
+              Scope note: 0.0048 ECE is the calibrated PyTorch FP32 full-validation result (n=6,373); a separate 1,000-record ONNX INT8 audit reported ECE 0.0130.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 07 — RESPONSIBLE DECISIONS AND OPTIMIZED DEPLOYMENT
+         ===================================================================== -->
+    <section class="slide" data-slide="6" aria-label="Slide 7: Responsible Decisions and Optimized Deployment">
+      <div class="slide-inner">
+        <div class="slide-head" data-anim>
+          <p class="eyebrow">07 &middot; Uncertainty &amp; Deployment</p>
+          <h2 class="slide-title">Designed for uncertainty. Optimized for use.</h2>
+        </div>
+
+        <div class="two-col-balanced" data-anim>
+          <!-- A. Human-in-the-loop -->
+          <div class="surface-card">
+            <div class="section-tag">A &middot; Human-in-the-Loop Routing</div>
+            <div class="routing-bar">
+              <div class="route-zone route-zone--real">
+                <strong>LIKELY_REAL</strong>
+                <span>P(FAKE) &le; 0.45</span>
+              </div>
+              <div class="route-zone route-zone--review">
+                <strong>NEEDS_REVIEW</strong>
+                <span>0.45 &lt; P &lt; 0.55</span>
+              </div>
+              <div class="route-zone route-zone--fake">
+                <strong>LIKELY_FAKE</strong>
+                <span>P(FAKE) &ge; 0.55</span>
+              </div>
+            </div>
+            <p class="caption-text">
+              Borderline predictions are routed to <strong>NEEDS_REVIEW</strong> for human editorial evaluation instead of automated certainty.
+            </p>
+          </div>
+
+          <!-- B. ONNX INT8 Optimization -->
+          <div class="surface-card">
+            <div class="section-tag">B &middot; ONNX INT8 Quantization</div>
+            <div class="opt-grid">
+              <div class="opt-item">
+                <span class="opt-item__lbl">Model Size</span>
+                <span class="opt-item__val">255.6 MB &rarr; <strong>64.27 MB</strong></span>
+                <span class="opt-item__sub">&minus;74.9% vs. ONNX FP32</span>
+              </div>
+              <div class="opt-item">
+                <span class="opt-item__lbl">Measured CPU Latency</span>
+                <span class="opt-item__val">116.11 ms &rarr; <strong>52.65 ms</strong></span>
+                <span class="opt-item__sub">2.21&times; local mean speedup</span>
+              </div>
+            </div>
+            <p class="caption-text">
+              Measured on AMD Ryzen 7 5800HS (4 threads, batch 1). 1,000-sample FP32 vs. INT8 parity audit: <strong>88.8%</strong> exact binary prediction agreement (parity, not accuracy), reinforcing human review.
+            </p>
+          </div>
+        </div>
+
+        <!-- C. Serving Architecture -->
+        <div class="arch-strip" data-anim aria-label="Serving architecture">
+          <span class="arch-node">React Frontend</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="arch-node">FastAPI</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="arch-node arch-node--accent">ONNX INT8 Inference</span>
+          <span class="flow-arrow">&rarr;</span>
+          <span class="arch-node">Calibrated Result</span>
+          <span class="arch-opt">+ Optional PyTorch IG / LIME</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SLIDE 08 — LIMITATIONS, FUTURE SCOPE AND CONCLUSION
+         ===================================================================== -->
+    <section class="slide" data-slide="7" aria-label="Slide 8: Limitations, Future Scope and Conclusion">
+      <div class="slide-inner slide-08">
+        <div class="slide-head" data-anim>
+          <p class="eyebrow">08 &middot; Conclusion &amp; Outlook</p>
+          <h2 class="slide-title">What we achieved — and what comes next.</h2>
+          <p class="slide-subtitle">
+            FraudSpotter integrates transformer classification, explainable attributions, probability calibration, uncertainty routing, and CPU-efficient deployment in one system.
+          </p>
+        </div>
+
+        <div class="two-col-balanced" data-anim>
+          <div class="surface-card">
+            <div class="section-tag">Key Limitations</div>
+            <ul class="clean-list">
+              <li><strong>Dataset dependency:</strong> Measured on WELFake; may not generalize to every topic, publisher, or future distribution.</li>
+              <li><strong>Factual boundary:</strong> Learns linguistic patterns from labeled data; cannot independently verify real-world claims.</li>
+              <li><strong>Evaluation boundary:</strong> Independent held-out test partition (6,358 records) has not yet been evaluated.</li>
+            </ul>
+          </div>
+
+          <div class="surface-card">
+            <div class="section-tag">Future Scope</div>
+            <ul class="clean-list">
+              <li>Independent evaluation on the sealed WELFake test partition.</li>
+              <li>Cross-domain testing across diverse external news datasets.</li>
+              <li>Evidence retrieval and multimodal image-text analysis extensions.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="closing-banner" data-anim>
+          <p class="closing-quote">
+            “From a black-box classifier to an explainable, uncertainty-aware, and CPU-efficient news-classification system.”
+          </p>
+          <span class="closing-thanks">Thank you.</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal bottom navigation -->
+  <footer class="deck-footer" aria-label="Slide navigation">
+    <button type="button" class="nav-btn" id="btnPrev" aria-label="Previous slide">
+      <span aria-hidden="true">&larr;</span> Prev
+    </button>
+    <div class="slide-dots" id="slideDots" role="tablist" aria-label="Select slide"></div>
+    <button type="button" class="nav-btn nav-btn--primary" id="btnNext" aria-label="Next slide">
+      Next <span aria-hidden="true">&rarr;</span>
+    </button>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
