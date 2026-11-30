@@ -1,0 +1,17 @@
+{
+  "name": "fraudspotter-presentation",
+  "version": "1.0.0",
+  "description": "FraudSpotter — An Explainable Transformer-Based Fake News Classification System Presentation",
+  "type": "module",
+  "scripts": {
+    "start": "node ../../../.agents/skills/scroll-craft/scripts/serve.mjs --root . --port 4500",
+    "verify": "node ../../../.agents/skills/scroll-craft/scripts/shoot.mjs --url http://localhost:4500 --out lab/shots",
+    "verify:mobile": "node ../../../.agents/skills/scroll-craft/scripts/shoot.mjs --url http://localhost:4500 --out lab/mobile --width 390 --height 844",
+    "verify:motion": "node ../../../.agents/skills/scroll-craft/scripts/shoot.mjs --url http://localhost:4500 --out lab/reduced --reduced-motion"
+  },
+  "dependencies": {
+    "motion": "^14.14.0",
+    "playwright-core": "^1.49.0",
+    "shaders": "^4.0.7"
+  }
+}

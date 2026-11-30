@@ -1,0 +1,1393 @@
+{
+  "doc": {
+    "height": 10858,
+    "vh": 844,
+    "acts": [
+      "flow",
+      "pin",
+      "flow",
+      "pin",
+      "flow",
+      "pan",
+      "flow"
+    ],
+    "world": null
+  },
+  "report": [
+    {
+      "i": 0,
+      "y": 0,
+      "pct": 0,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "flow",
+      "stages": [
+        1038,
+        3568,
+        6623
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 1,
+      "y": 277,
+      "pct": 3,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Chapter 02 • Sequence Length Ablation Wh",
+          "dir": "dark-on-light",
+          "worst": 5.09,
+          "mean": 5.09
+        }
+      ],
+      "cues": [
+        {
+          "t": "Chapter 02 • Sequence Length Ablation Why 256 ",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "flow",
+      "stages": [
+        761,
+        3291,
+        6346
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 2,
+      "y": 638,
+      "pct": 6,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Chapter 02 • Sequence Length Ablation Wh",
+          "dir": "dark-on-light",
+          "worst": 5.03,
+          "mean": 5.05
+        }
+      ],
+      "cues": [
+        {
+          "t": "Chapter 02 • Sequence Length Ablation Why 256 ",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        400,
+        2930,
+        5985
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 3,
+      "y": 999,
+      "pct": 10,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Chapter 02 • Sequence Length Ablation Wh",
+          "dir": "dark-on-light",
+          "worst": 4.91,
+          "mean": 5.02
+        }
+      ],
+      "cues": [
+        {
+          "t": "Chapter 02 • Sequence Length Ablation Why 256 ",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        39,
+        2569,
+        5624
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 4,
+      "y": 1042,
+      "pct": 10,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Chapter 02 • Sequence Length Ablation Wh",
+          "dir": "dark-on-light",
+          "worst": 4.91,
+          "mean": 5.02
+        }
+      ],
+      "cues": [
+        {
+          "t": "Chapter 02 • Sequence Length Ablation Why 256 ",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        -4,
+        2526,
+        5581
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 5,
+      "y": 1088,
+      "pct": 11,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Chapter 02 • Sequence Length Ablation Wh",
+          "dir": "dark-on-light",
+          "worst": 4.91,
+          "mean": 5.02
+        }
+      ],
+      "cues": [
+        {
+          "t": "Chapter 02 • Sequence Length Ablation Why 256 ",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        -50,
+        2480,
+        5535
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 6,
+      "y": 1135,
+      "pct": 11,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Chapter 02 • Sequence Length Ablation Wh",
+          "dir": "dark-on-light",
+          "worst": 4.91,
+          "mean": 5.01
+        }
+      ],
+      "cues": [
+        {
+          "t": "Chapter 02 • Sequence Length Ablation Why 256 ",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        -97,
+        2433,
+        5488
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 7,
+      "y": 1182,
+      "pct": 12,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Chapter 02 • Sequence Length Ablation Wh",
+          "dir": "dark-on-light",
+          "worst": 4.91,
+          "mean": 5
+        }
+      ],
+      "cues": [
+        {
+          "t": "Chapter 02 • Sequence Length Ablation Why 256 ",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        -144,
+        2386,
+        5441
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 8,
+      "y": 1228,
+      "pct": 12,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Chapter 02 • Sequence Length Ablation Wh",
+          "dir": "dark-on-light",
+          "worst": 4.91,
+          "mean": 5
+        }
+      ],
+      "cues": [
+        {
+          "t": "Chapter 02 • Sequence Length Ablation Why 256 ",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        -190,
+        2340,
+        5395
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 9,
+      "y": 1275,
+      "pct": 13,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Chapter 02 • Sequence Length Ablation Wh",
+          "dir": "dark-on-light",
+          "worst": 4.91,
+          "mean": 4.99
+        }
+      ],
+      "cues": [
+        {
+          "t": "Chapter 02 • Sequence Length Ablation Why 256 ",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        -237,
+        2293,
+        5348
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 10,
+      "y": 1325,
+      "pct": 13,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Chapter 02 • Sequence Length Ablation Wh",
+          "dir": "dark-on-light",
+          "worst": 4.91,
+          "mean": 4.99
+        }
+      ],
+      "cues": [
+        {
+          "t": "Chapter 02 • Sequence Length Ablation Why 256 ",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        -287,
+        2243,
+        5298
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 11,
+      "y": 1764,
+      "pct": 18,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "flow",
+      "stages": [
+        -726,
+        1804,
+        4859
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 12,
+      "y": 2203,
+      "pct": 22,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "flow",
+      "stages": [
+        -1165,
+        1365,
+        4420
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 13,
+      "y": 2641,
+      "pct": 26,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "flow",
+      "stages": [
+        -1603,
+        927,
+        3982
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 14,
+      "y": 3080,
+      "pct": 31,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Chapter 04 • The Visual Peak The Black B",
+          "dir": "light-on-dark",
+          "worst": 5.45,
+          "mean": 5.45
+        }
+      ],
+      "cues": [
+        {
+          "t": "Chapter 04 • The Visual Peak The Black Box Dec",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "flow",
+      "stages": [
+        -2042,
+        488,
+        3543
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 15,
+      "y": 3519,
+      "pct": 35,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Chapter 04 • The Visual Peak The Black B",
+          "dir": "light-on-dark",
+          "worst": 5.45,
+          "mean": 5.45
+        },
+        {
+          "t": "ILLUSTRATIVE EXPLANATION SAMPLE CRAYOLA ",
+          "dir": "own-fill",
+          "worst": 5.44,
+          "mean": 5.44
+        }
+      ],
+      "cues": [
+        {
+          "t": "Chapter 04 • The Visual Peak The Black Box Dec",
+          "o": 1
+        },
+        {
+          "t": "ILLUSTRATIVE EXPLANATION SAMPLE CRAYOLA BLUE =",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        -2481,
+        49,
+        3104
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 16,
+      "y": 3573,
+      "pct": 36,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Chapter 04 • The Visual Peak The Black B",
+          "dir": "light-on-dark",
+          "worst": 5.45,
+          "mean": 5.45
+        },
+        {
+          "t": "ILLUSTRATIVE EXPLANATION SAMPLE CRAYOLA ",
+          "dir": "own-fill",
+          "worst": 5.44,
+          "mean": 5.44
+        }
+      ],
+      "cues": [
+        {
+          "t": "Chapter 04 • The Visual Peak The Black Box Dec",
+          "o": 1
+        },
+        {
+          "t": "ILLUSTRATIVE EXPLANATION SAMPLE CRAYOLA BLUE =",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        -2535,
+        -5,
+        3050
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 17,
+      "y": 3653,
+      "pct": 36,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Chapter 04 • The Visual Peak The Black B",
+          "dir": "light-on-dark",
+          "worst": 5.45,
+          "mean": 5.45
+        },
+        {
+          "t": "ILLUSTRATIVE EXPLANATION SAMPLE CRAYOLA ",
+          "dir": "own-fill",
+          "worst": 5.44,
+          "mean": 5.44
+        }
+      ],
+      "cues": [
+        {
+          "t": "Chapter 04 • The Visual Peak The Black Box Dec",
+          "o": 1
+        },
+        {
+          "t": "ILLUSTRATIVE EXPLANATION SAMPLE CRAYOLA BLUE =",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        -2615,
+        -85,
+        2970
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 18,
+      "y": 3733,
+      "pct": 37,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Chapter 04 • The Visual Peak The Black B",
+          "dir": "light-on-dark",
+          "worst": 5.45,
+          "mean": 5.45
+        },
+        {
+          "t": "ILLUSTRATIVE EXPLANATION SAMPLE CRAYOLA ",
+          "dir": "own-fill",
+          "worst": 5.44,
+          "mean": 5.44
+        }
+      ],
+      "cues": [
+        {
+          "t": "Chapter 04 • The Visual Peak The Black Box Dec",
+          "o": 1
+        },
+        {
+          "t": "ILLUSTRATIVE EXPLANATION SAMPLE CRAYOLA BLUE =",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        -2695,
+        -165,
+        2890
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 19,
+      "y": 3813,
+      "pct": 38,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Chapter 04 • The Visual Peak The Black B",
+          "dir": "light-on-dark",
+          "worst": 5.45,
+          "mean": 5.45
+        },
+        {
+          "t": "ILLUSTRATIVE EXPLANATION SAMPLE CRAYOLA ",
+          "dir": "own-fill",
+          "worst": 5.44,
+          "mean": 5.44
+        }
+      ],
+      "cues": [
+        {
+          "t": "Chapter 04 • The Visual Peak The Black Box Dec",
+          "o": 1
+        },
+        {
+          "t": "ILLUSTRATIVE EXPLANATION SAMPLE CRAYOLA BLUE =",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        -2775,
+        -245,
+        2810
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 20,
+      "y": 3893,
+      "pct": 39,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Chapter 04 • The Visual Peak The Black B",
+          "dir": "light-on-dark",
+          "worst": 5.45,
+          "mean": 5.45
+        },
+        {
+          "t": "ILLUSTRATIVE EXPLANATION SAMPLE CRAYOLA ",
+          "dir": "own-fill",
+          "worst": 5.44,
+          "mean": 5.44
+        }
+      ],
+      "cues": [
+        {
+          "t": "Chapter 04 • The Visual Peak The Black Box Dec",
+          "o": 1
+        },
+        {
+          "t": "ILLUSTRATIVE EXPLANATION SAMPLE CRAYOLA BLUE =",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        -2855,
+        -325,
+        2730
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 21,
+      "y": 3973,
+      "pct": 40,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Chapter 04 • The Visual Peak The Black B",
+          "dir": "light-on-dark",
+          "worst": 5.45,
+          "mean": 5.45
+        },
+        {
+          "t": "ILLUSTRATIVE EXPLANATION SAMPLE CRAYOLA ",
+          "dir": "own-fill",
+          "worst": 5.44,
+          "mean": 5.44
+        }
+      ],
+      "cues": [
+        {
+          "t": "Chapter 04 • The Visual Peak The Black Box Dec",
+          "o": 1
+        },
+        {
+          "t": "ILLUSTRATIVE EXPLANATION SAMPLE CRAYOLA BLUE =",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        -2935,
+        -405,
+        2650
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 22,
+      "y": 4033,
+      "pct": 40,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "Chapter 04 • The Visual Peak The Black B",
+          "dir": "light-on-dark",
+          "worst": 5.45,
+          "mean": 5.45
+        },
+        {
+          "t": "ILLUSTRATIVE EXPLANATION SAMPLE CRAYOLA ",
+          "dir": "own-fill",
+          "worst": 5.44,
+          "mean": 5.44
+        }
+      ],
+      "cues": [
+        {
+          "t": "Chapter 04 • The Visual Peak The Black Box Dec",
+          "o": 1
+        },
+        {
+          "t": "ILLUSTRATIVE EXPLANATION SAMPLE CRAYOLA BLUE =",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pin",
+      "stages": [
+        -2995,
+        -465,
+        2590
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 23,
+      "y": 4540,
+      "pct": 45,
+      "settled": true,
+      "contrast": [
+        {
+          "t": "ILLUSTRATIVE EXPLANATION SAMPLE CRAYOLA ",
+          "dir": "own-fill",
+          "worst": 5.44,
+          "mean": 5.44
+        }
+      ],
+      "cues": [
+        {
+          "t": "ILLUSTRATIVE EXPLANATION SAMPLE CRAYOLA BLUE =",
+          "o": 1
+        }
+      ],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "flow",
+      "stages": [
+        -3502,
+        -972,
+        2083
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 24,
+      "y": 5047,
+      "pct": 50,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "flow",
+      "stages": [
+        -4009,
+        -1479,
+        1576
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 25,
+      "y": 5555,
+      "pct": 55,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "flow",
+      "stages": [
+        -4517,
+        -1987,
+        1068
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 26,
+      "y": 6062,
+      "pct": 61,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "flow",
+      "stages": [
+        -5024,
+        -2494,
+        561
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 27,
+      "y": 6569,
+      "pct": 66,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        0
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pan",
+      "stages": [
+        -5531,
+        -3001,
+        54
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 28,
+      "y": 6648,
+      "pct": 66,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -28
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pan",
+      "stages": [
+        -5610,
+        -3080,
+        0
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 29,
+      "y": 6907,
+      "pct": 69,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -296
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pan",
+      "stages": [
+        -5869,
+        -3339,
+        0
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 30,
+      "y": 7167,
+      "pct": 72,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -566
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pan",
+      "stages": [
+        -6129,
+        -3599,
+        0
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 31,
+      "y": 7426,
+      "pct": 74,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -835
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pan",
+      "stages": [
+        -6388,
+        -3858,
+        0
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 32,
+      "y": 7685,
+      "pct": 77,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -1104
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pan",
+      "stages": [
+        -6647,
+        -4117,
+        0
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 33,
+      "y": 7944,
+      "pct": 79,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -1372
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pan",
+      "stages": [
+        -6906,
+        -4376,
+        0
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 34,
+      "y": 8029,
+      "pct": 80,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -1401
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "pan",
+      "stages": [
+        -6991,
+        -4461,
+        -57
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 35,
+      "y": 8583,
+      "pct": 86,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -1401
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "flow",
+      "stages": [
+        -7545,
+        -5015,
+        -611
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 36,
+      "y": 9138,
+      "pct": 91,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -1401
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "flow",
+      "stages": [
+        -8100,
+        -5570,
+        -1166
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 37,
+      "y": 9692,
+      "pct": 97,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -1401
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "flow",
+      "stages": [
+        -8654,
+        -6124,
+        -1720
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    },
+    {
+      "i": 38,
+      "y": 10014,
+      "pct": 100,
+      "settled": true,
+      "contrast": [],
+      "cues": [],
+      "clips": [],
+      "rails": [
+        -1401
+      ],
+      "wipes": [
+        "none"
+      ],
+      "act": "flow",
+      "stages": [
+        -8976,
+        -6446,
+        -2042
+      ],
+      "segs": [],
+      "custom": [],
+      "customHold": false,
+      "seg": null,
+      "segp": null,
+      "bg": "#FFEAEE"
+    }
+  ],
+  "consoleErrors": [],
+  "failed": []
+}
