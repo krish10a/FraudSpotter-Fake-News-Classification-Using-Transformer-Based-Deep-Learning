@@ -1,317 +1,228 @@
 /**
- * FRAUDSPOTTER — Presentation Controller
- * Drives bespoke signature interactions, scroll-keyed Riemann path progress,
- * evidence switchers, token attribution inspector, folio navigation, and
- * real-time WebGPU shader uniform updates.
+ * FraudSpotter — 8-Slide Capstone Defense Presentation Controller
+ * Includes lightweight GPU-composited WebGL2 After Hours shader (with 2D fallback)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  initFolioObserver();
-  initCalibrationSimulator();
-  initRiemannScrollObserver();
-  initXaiTokens();
-  initFigureTabs();
-  initArchitectureTabs();
-  initXaiPeakTabs();
-  initFullscreen();
-  initPanRailOverflow();
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  const counterEl = document.getElementById('slideCounter');
+  const progressBar = document.getElementById('progressBar');
+  const dotsWrap = document.getElementById('slideDots');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const btnFullscreen = document.getElementById('btnFullscreen');
+
+  let current = 0;
+  const shaderState = { slideNorm: 0, mx: 0.5, my: 0.5 };
+
+  // Build slide dots
+  const dots = slides.map((_, idx) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'slide-dot';
+    dot.setAttribute('role', 'tab');
+    dot.setAttribute('aria-label', `Go to slide ${idx + 1}`);
+    dot.addEventListener('click', () => goTo(idx));
+    dotsWrap.appendChild(dot);
+    return dot;
+  });
+
+  function goTo(index) {
+    const nextIdx = Math.max(0, Math.min(total - 1, index));
+    current = nextIdx;
+    shaderState.slideNorm = current / Math.max(1, total - 1);
+
+    slides.forEach((slide, idx) => {
+      const active = idx === current;
+      slide.classList.toggle('is-active', active);
+      if (active) slide.scrollTop = 0;
+    });
+
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('is-active', idx === current);
+      dot.setAttribute('aria-selected', idx === current ? 'true' : 'false');
+    });
+
+    const numStr = String(current + 1).padStart(2, '0');
+    const totalStr = String(total).padStart(2, '0');
+    if (counterEl) counterEl.textContent = `${numStr} / ${totalStr}`;
+    if (progressBar) progressBar.style.width = `${((current + 1) / total) * 100}%`;
+
+    if (btnPrev) btnPrev.disabled = current === 0;
+    if (btnNext) btnNext.disabled = current === total - 1;
+
+    history.replaceState(null, '', `#slide-${current + 1}`);
+  }
+
+  // Initial slide from hash
+  const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+  if (hashMatch) {
+    const parsed = parseInt(hashMatch[1], 10) - 1;
+    if (parsed >= 0 && parsed < total) current = parsed;
+  }
+  goTo(current);
+
+  if (btnPrev) btnPrev.addEventListener('click', () => goTo(current - 1));
+  if (btnNext) btnNext.addEventListener('click', () => goTo(current + 1));
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+    if (e.key === 'ArrowRight' || e.key === ' ') {
+      e.preventDefault();
+      goTo(current + 1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goTo(current - 1);
+    } else if (e.key === 'f' || e.key === 'F') {
+      toggleFullscreen();
+    }
+  });
+
+  // Subtle pointer uniform tracking (passive, zero layout thrash)
+  window.addEventListener('pointermove', (e) => {
+    shaderState.mx = e.clientX / Math.max(1, window.innerWidth);
+    shaderState.my = 1.0 - e.clientY / Math.max(1, window.innerHeight);
+  }, { passive: true });
+
+  // Fullscreen toggle
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  }
+
+  if (btnFullscreen) {
+    btnFullscreen.addEventListener('click', toggleFullscreen);
+  }
+
+  initAmbientShader(shaderState);
 });
 
-const SCENARIO_ARTICLES = [
-  {
-    title: 'SHOCKING BOMBSHELL: Secret Deep-State Wire Leaks Unbelievable Proof!',
-    source: 'Representative Sensational Hyperbole Case',
-    logit: 3.82
-  },
-  {
-    title: 'Reuters: Federal Reserve Signals Measured Rate Adjustment Following Labour Data',
-    source: 'Representative Institutional Reporting Case',
-    logit: -4.18
-  },
-  {
-    title: 'Breaking: Local Officials Confront Unexpected Pipeline Spills Amid Bitter Disputes',
-    source: 'Representative Borderline Emotional Case',
-    logit: 0.12
-  },
-  {
-    title: 'Satirical Dispatch: Congress Unanimously Passes Resolution Banning Mondays',
-    source: 'Representative Deadpan Satire Edge Case',
-    logit: -0.10
-  },
-  {
-    title: 'Brief Bulletin: Agency Releases Updated Nutritional Reference Summary for 2027',
-    source: 'Representative Minimal Format Edge Case',
-    logit: 0.05
-  }
-];
+function initAmbientShader(state) {
+  const canvas = document.getElementById('ambientShader');
+  if (!canvas) return;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function initCalibrationSimulator() {
-  const tempSlider = document.getElementById('tempSlider');
-  const marginSlider = document.getElementById('marginSlider');
-  const tempReadout = document.getElementById('tempReadout');
-  const marginReadout = document.getElementById('marginReadout');
-  const presetBtns = document.querySelectorAll('.preset-btn');
-  const fallbackWave = document.getElementById('calFallbackWave');
+  const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, powerPreference: 'low-power' });
+  if (gl) {
+    const vsSrc = `#version 300 es
+      in vec2 a_pos;
+      out vec2 v_uv;
+      void main() {
+        v_uv = a_pos * 0.5 + 0.5;
+        gl_Position = vec4(a_pos, 0.0, 1.0);
+      }`;
+    const fsSrc = `#version 300 es
+      precision mediump float;
+      in vec2 v_uv;
+      uniform float u_time;
+      uniform float u_slide;
+      uniform vec2 u_mouse;
+      out vec4 fragColor;
+      void main() {
+        vec2 uv = v_uv;
+        float t = u_time * 0.25;
+        float wave1 = sin(uv.x * 3.1 + t + u_slide * 2.2) * cos(uv.y * 2.6 - t * 0.8);
+        float wave2 = sin((uv.x + uv.y) * 4.2 - t * 0.6);
+        float d = length(uv - u_mouse);
+        float glow = exp(-d * 3.4) * 0.22;
+        float field = clamp((wave1 * 0.5 + wave2 * 0.5) * 0.5 + 0.5, 0.0, 1.0);
+        vec3 charcoal = vec3(0.063, 0.075, 0.063);
+        vec3 citron = vec3(0.773, 0.851, 0.427);
+        vec3 col = mix(charcoal, citron, field * 0.14 + glow);
+        fragColor = vec4(col, 1.0);
+      }`;
 
-  if (!tempSlider || !marginSlider) return;
+    const compile = (type, src) => {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      return gl.getShaderParameter(sh, gl.COMPILE_STATUS) ? sh : null;
+    };
 
-  let activeIdx = 2;
+    const vs = compile(gl.VERTEX_SHADER, vsSrc);
+    const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+    if (vs && fs) {
+      const prog = gl.createProgram();
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+      if (gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(prog, 'a_pos');
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        gl.useProgram(prog);
 
-  function render() {
-    const T = parseFloat(tempSlider.value);
-    const m = parseFloat(marginSlider.value);
-    const sample = SCENARIO_ARTICLES[activeIdx];
+        const uTime = gl.getUniformLocation(prog, 'u_time');
+        const uSlide = gl.getUniformLocation(prog, 'u_slide');
+        const uMouse = gl.getUniformLocation(prog, 'u_mouse');
 
-    const rawProb = 1.0 / (1.0 + Math.exp(-sample.logit));
-    const calProb = 1.0 / (1.0 + Math.exp(-sample.logit / T));
-    const lower = 0.50 - m;
-    const upper = 0.50 + m;
+        const resize = () => {
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+          canvas.width = Math.floor(window.innerWidth * dpr * 0.5);
+          canvas.height = Math.floor(window.innerHeight * dpr * 0.5);
+          gl.viewport(0, 0, canvas.width, canvas.height);
+        };
+        resize();
+        window.addEventListener('resize', resize);
 
-    if (tempReadout) tempReadout.textContent = `T = ${T.toFixed(2)}`;
-    if (marginReadout) {
-      marginReadout.textContent = `±${m.toFixed(2)} (${(lower * 100).toFixed(0)}%–${(upper * 100).toFixed(0)}%)`;
+        let lastDraw = 0;
+        const render = (now) => {
+          if (!prefersReduced) requestAnimationFrame(render);
+          if (now - lastDraw < 33) return; // ~30fps cap for low CPU/GPU overhead
+          lastDraw = now;
+          gl.uniform1f(uTime, now * 0.001);
+          gl.uniform1f(uSlide, state.slideNorm);
+          gl.uniform2f(uMouse, state.mx, state.my);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        };
+        requestAnimationFrame(render);
+        return;
+      }
     }
-
-    let badgeCls = 'tier-review';
-    let badgeText = 'NEEDS_REVIEW';
-    let policyText = 'Route to Human Fact-Check Desk';
-    let waveColor = '#FFEAEE';
-
-    if (calProb <= lower) {
-      badgeCls = 'tier-real';
-      badgeText = 'LIKELY_REAL';
-      policyText = 'Auto-Cleared (High Confidence Real)';
-      waveColor = '#00F2F2';
-    } else if (calProb >= upper) {
-      badgeCls = 'tier-fake';
-      badgeText = 'LIKELY_FAKE';
-      policyText = 'Flagged Manipulation (Auto-Gated)';
-      waveColor = '#0075F2';
-    }
-
-    const badgeEl = document.getElementById('telemetryBadge');
-    const actionEl = document.getElementById('routingActionText');
-    if (badgeEl) {
-      badgeEl.className = `tier-badge ${badgeCls}`;
-      badgeEl.textContent = badgeText;
-    }
-    if (actionEl) actionEl.textContent = policyText;
-
-    const rawEl = document.getElementById('rawProbVal');
-    const calEl = document.getElementById('calibratedProbVal');
-    const logitEl = document.getElementById('logitVal');
-    if (rawEl) rawEl.textContent = `${(rawProb * 100).toFixed(1)}%`;
-    if (calEl) calEl.textContent = `${(calProb * 100).toFixed(1)}%`;
-    if (logitEl) logitEl.textContent = sample.logit >= 0 ? `+${sample.logit.toFixed(2)}` : sample.logit.toFixed(2);
-
-    const titleEl = document.getElementById('activeArticleTitle');
-    const sourceEl = document.getElementById('activeArticleSource');
-    if (titleEl) titleEl.textContent = sample.title;
-    if (sourceEl) sourceEl.textContent = `${sample.source} • Logit z = ${sample.logit >= 0 ? '+' : ''}${sample.logit.toFixed(2)}`;
-
-    const bandEl = document.getElementById('gaugeUncertaintyBand');
-    const needleEl = document.getElementById('gaugeNeedle');
-    const ghostEl = document.getElementById('gaugeRawGhost');
-    if (bandEl) {
-      bandEl.style.left = `${Math.max(lower * 100, 0)}%`;
-      bandEl.style.width = `${Math.min((upper - lower) * 100, 100)}%`;
-    }
-    if (needleEl) {
-      needleEl.style.left = `calc(${Math.min(Math.max(calProb * 100, 1), 99)}% - 2px)`;
-    }
-    if (ghostEl) {
-      ghostEl.style.left = `calc(${Math.min(Math.max(rawProb * 100, 1), 99)}% - 1px)`;
-    }
-
-    // Update SVG fallback wave & WebGPU Waveform shader uniforms
-    if (fallbackWave) {
-      const amp = 6 + Math.abs(calProb - 0.5) * 32;
-      const mid = 26;
-      fallbackWave.setAttribute('stroke', waveColor);
-      fallbackWave.setAttribute(
-        'd',
-        `M 0 ${mid} Q 35 ${mid - amp} 70 ${mid} T 140 ${mid} T 210 ${mid} T 280 ${mid} T 350 ${mid} T 420 ${mid}`
-      );
-    }
-
-    window.FraudSpotterShaders?.setCalibratorState({ T, calProb, verdict: badgeText });
-    window.FraudSpotterMotion?.onCalibrate({ T, m, calProb, verdict: badgeText });
   }
 
-  tempSlider.addEventListener('input', render);
-  marginSlider.addEventListener('input', render);
-
-  presetBtns.forEach((btn, idx) => {
-    btn.addEventListener('click', () => {
-      presetBtns.forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      activeIdx = idx;
-      render();
-    });
-  });
-
-  render();
-}
-
-function initRiemannScrollObserver() {
-  const peakSection = document.getElementById('act-peak');
-  const barFill = document.getElementById('riemannBarFill');
-  const stepReadout = document.getElementById('riemannStepReadout');
-  if (!peakSection || !barFill || !stepReadout) return;
-
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) {
-    barFill.style.transform = 'scaleX(1)';
-    stepReadout.textContent = 'α = 1.00 → Step 24 / 24 (Converged)';
-    return;
-  }
-
-  let lastAlpha = -1;
-  function updateRiemann() {
-    const rawP = parseFloat(getComputedStyle(peakSection).getPropertyValue('--sc-p')) || 0;
-    const alpha = Math.min(Math.max((rawP - 0.05) / 0.85, 0), 1);
-    const step = Math.round(alpha * 24);
-
-    if (Math.abs(alpha - lastAlpha) > 0.005) {
-      lastAlpha = alpha;
-      barFill.style.transform = `scaleX(${Math.max(alpha, 0.04).toFixed(3)})`;
-      stepReadout.textContent = `α = ${alpha.toFixed(2)} → Step ${step} / 24`;
-      window.FraudSpotterShaders?.setPeakProgress(alpha);
-    }
-    requestAnimationFrame(updateRiemann);
-  }
-  requestAnimationFrame(updateRiemann);
-}
-
-function initXaiTokens() {
-  const tokens = document.querySelectorAll('.ig-token');
-  const readout = document.getElementById('xaiTokenReadout');
-  if (!tokens.length || !readout) return;
-
-  function showToken(t) {
-    const name = t.getAttribute('data-token');
-    const score = t.getAttribute('data-score');
-    const dir = t.getAttribute('data-dir');
-    readout.innerHTML = `Token <strong>"${name}"</strong> &bull; Integrated Gradients Score: <strong>${score}</strong> (${dir})`;
-    window.FraudSpotterMotion?.onTokenInspect(t, readout);
-  }
-
-  tokens.forEach((t) => {
-    t.addEventListener('mouseenter', () => showToken(t));
-    t.addEventListener('focus', () => showToken(t));
-    t.addEventListener('click', () => showToken(t));
-  });
-}
-
-function initFigureTabs() {
-  const buttons = document.querySelectorAll('[data-fig-target]');
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const targetId = btn.getAttribute('data-fig-target');
-      const imgEl = document.getElementById(targetId);
-      const capEl = document.getElementById(`${targetId}Cap`);
-      if (!imgEl) return;
-
-      const group = btn.parentElement.querySelectorAll('[data-fig-target]');
-      group.forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
-
-      imgEl.src = btn.getAttribute('data-fig-src');
-      if (capEl) capEl.textContent = btn.getAttribute('data-fig-cap') || '';
-      window.FraudSpotterMotion?.onPanelSwap(imgEl);
-    });
-  });
-}
-
-function initArchitectureTabs() {
-  const buttons = document.querySelectorAll('[data-arch-view]');
-  const views = {
-    svg: document.getElementById('archViewSvg'),
-    ui: document.getElementById('archViewUi'),
-    coef: document.getElementById('archViewCoef')
+  // Lightweight 2D Canvas fallback
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  let w = 0;
+  let h = 0;
+  const resize2d = () => {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
   };
+  resize2d();
+  window.addEventListener('resize', resize2d);
 
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const key = btn.getAttribute('data-arch-view');
-      buttons.forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      Object.entries(views).forEach(([k, el]) => {
-        if (el) {
-          el.hidden = (k !== key);
-          if (k === key) window.FraudSpotterMotion?.onPanelSwap(el);
-        }
-      });
-    });
-  });
-}
+  const particles = Array.from({ length: 36 }, () => ({
+    x: Math.random() * (w || 1440),
+    y: Math.random() * (h || 810),
+    r: 1 + Math.random() * 1.5,
+    vx: (Math.random() - 0.5) * 0.16,
+    vy: (Math.random() - 0.5) * 0.16,
+    a: 0.15 + Math.random() * 0.3
+  }));
 
-function initXaiPeakTabs() {
-  const buttons = document.querySelectorAll('[data-xai-tab]');
-  const tabs = {
-    microscope: document.getElementById('xaiTabMicroscope'),
-    faithfulness: document.getElementById('xaiTabFaithfulness'),
-    studio: document.getElementById('xaiTabStudio')
-  };
-
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const key = btn.getAttribute('data-xai-tab');
-      buttons.forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      Object.entries(tabs).forEach(([k, el]) => {
-        if (el) {
-          el.hidden = (k !== key);
-          if (k === key) window.FraudSpotterMotion?.onPanelSwap(el);
-        }
-      });
-    });
-  });
-}
-
-function initFolioObserver() {
-  const label = document.getElementById('folioChapterLabel');
-  const links = document.querySelectorAll('.folio-link');
-  const sections = document.querySelectorAll('section[data-chapter]');
-  if (!sections.length) return;
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      const chapter = entry.target.getAttribute('data-chapter');
-      const id = entry.target.getAttribute('id');
-      if (label && chapter) label.textContent = chapter;
-      links.forEach((lnk) => {
-        lnk.classList.toggle('is-active', lnk.getAttribute('href') === `#${id}`);
-      });
-    });
-  }, { rootMargin: '-25% 0px -55% 0px' });
-
-  sections.forEach((s) => observer.observe(s));
-}
-
-function initFullscreen() {
-  const btn = document.getElementById('btnFullscreen');
-  if (!btn) return;
-  btn.addEventListener('click', () => {
-    if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen().catch(() => {});
-      btn.textContent = 'Exit Fullscreen';
-    } else if (document.exitFullscreen) {
-      document.exitFullscreen();
-      btn.textContent = 'Fullscreen';
-    }
-  });
-}
-
-function initPanRailOverflow() {
-  const rail = document.querySelector('.benchmarks-rail');
-  if (!rail) return;
-  const ensure = () => {
-    if (rail.scrollWidth - window.innerWidth <= 0) {
-      rail.style.minWidth = `${window.innerWidth * 1.45}px`;
+  const draw2d = () => {
+    ctx.clearRect(0, 0, w, h);
+    for (const p of particles) {
+      p.x = (p.x + p.vx + w) % w;
+      p.y = (p.y + p.vy + h) % h;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(197, 217, 109, ${p.a})`;
+      ctx.fill();
     }
   };
-  window.addEventListener('resize', ensure);
-  ensure();
+  draw2d();
+  if (!prefersReduced) setInterval(draw2d, 42);
 }
